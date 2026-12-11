@@ -35,7 +35,7 @@
     "@sentry/nextjs": "11.23.0",
     "@serwist/next": "9.6.0",
     "@t3-oss/env-nextjs": "0.13.11",
-    "@tabler/icons-react": "3.55.0",
+    "@tabler/icons-react": "3.56.0",
     "@tanstack/react-query": "5.108.6",
     "@tanstack/react-table": "9.3.1",
     "@uploadthing/react": "7.3.3",
