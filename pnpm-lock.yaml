@@ -167,8 +167,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
       cssnano:
-        specifier: 10.0.1
-        version: 10.0.1(postcss@8.5.34)
+        specifier: 10.0.2
+        version: 10.0.2(postcss@8.5.34)
       drizzle-kit:
         specifier: 0.31.11
         version: 0.31.11
@@ -2807,8 +2807,8 @@ packages:
     engines: {node: '>=4'}
     hasBin: true
 
-  cssnano@10.0.1:
-    resolution: {integrity: sha512-DQme3LsWE8PlaM4pyNY4XeCtRTLBSm1I82ovKUPcZHtsnHYbgxvxgGm187J+tyTj7j0zoWCOKClvJR/ugMu2MQ==}
+  cssnano@10.0.2:
+    resolution: {integrity: sha512-Vim337oR3Yj2bquHoyG1+lF2NRHsyFgqb3F7CwCEq6K6KJTCG/mtJyV462IZa8EoRe6ALqfVHLYskUjDwppA2A==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0}
     peerDependencies:
       postcss: ^8.5.34
@@ -7275,7 +7275,7 @@ snapshots:
 
   cssesc@3.0.0: {}
 
-  cssnano@10.0.1(postcss@8.5.34):
+  cssnano@10.0.2(postcss@8.5.34):
     dependencies:
       '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
