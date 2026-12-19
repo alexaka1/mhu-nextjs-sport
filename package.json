@@ -76,7 +76,7 @@
     "@types/react-dom": "19.3.0",
     "cssnano": "10.1.1",
     "drizzle-kit": "0.31.11",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.5.2",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-drizzle": "0.2.3",
