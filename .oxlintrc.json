@@ -1,18 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "eslint",
-    "typescript",
-    "unicorn",
-    "oxc",
-    "react",
-    "react-perf",
-    "nextjs",
-    "import",
-    "jsx-a11y",
-    "promise",
-    "node"
-  ],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "nextjs", "import", "jsx-a11y", "promise", "node"],
   "jsPlugins": [
     "@tanstack/eslint-plugin-query",
     "eslint-plugin-drizzle",
@@ -24,7 +12,8 @@
   ],
   "categories": {
     "correctness": "error",
-    "suspicious": "error"
+    "suspicious": "error",
+    "perf": "error"
   },
   "options": {
     "typeAware": true,
