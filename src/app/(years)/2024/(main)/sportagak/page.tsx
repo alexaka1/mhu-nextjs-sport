@@ -158,7 +158,7 @@ export default function Page() {
         <Media
           src={'https://oeun8dfdch.ufs.sh/f/x6mUVjH9A3HhV8k8UBIaqCemy7FiDRY8lQbSThu0twHgdZrJ'}
           alt={'Labdarúgás'}
-          priority={true}
+          preload={true}
         />
       </Entry>
       <Entry>

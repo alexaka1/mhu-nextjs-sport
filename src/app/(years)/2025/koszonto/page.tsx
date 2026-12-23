@@ -60,7 +60,7 @@ export default function Home() {
               quality={100}
               width={704}
               height={907}
-              priority
+              preload
               className="h-56 w-full rounded-lg object-scale-down md:h-full md:rounded-l-none md:rounded-r-lg md:bg-center md:object-cover"
               aria-labelledby={'greetings-label'}
             />

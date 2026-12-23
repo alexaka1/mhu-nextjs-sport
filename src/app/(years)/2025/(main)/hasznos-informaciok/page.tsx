@@ -82,7 +82,7 @@ export default function Page() {
               width={600}
               height={1000}
               quality={100}
-              priority={true}
+              preload={true}
               unoptimized
               className={`size-auto`}
               aria-labelledby={`map-list`}
