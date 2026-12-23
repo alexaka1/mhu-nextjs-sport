@@ -125,6 +125,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="prose text-xs text-balance whitespace-nowrap text-gray-900 dark:text-white">
+          {/* oxlint-disable-next-line react/purity -- server component, never re-renders */}
           &copy; {new Date().getFullYear()}.{' '}
           <span className="inline-block max-w-full text-balance">Martossy Alex Márk.</span> Minden jog fenntartva.
         </p>
