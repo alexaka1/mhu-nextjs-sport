@@ -1,7 +1,7 @@
 import { db } from '@/app/db/db';
 import { results, roles } from '@/app/db/schema';
 import { user as users } from '../../../auth-schema';
-import { and, eq, isNull, ne, or } from 'drizzle-orm/sql/expressions/conditions';
+import { and, eq } from 'drizzle-orm/sql/expressions/conditions';
 import { captureException } from '@sentry/nextjs';
 import { Result, type ResultItem, resultMimeTypeSchema } from '@/app/lib/types';
 import * as z from 'zod';
@@ -57,42 +57,6 @@ export async function insertResult({ key, result, type, year }: InsertResult): P
     console.error(e);
     captureException(e);
   }
-}
-
-export async function updateAvatar({
-  id,
-  avatar,
-}: Readonly<{
-  id: string;
-  avatar: string | null;
-}>): Promise<Readonly<{ updatedId: string }>> {
-  try {
-    const avatarNotNull = avatar ?? '';
-    // select user where image is not the same as the new avatar
-    const usersResult = await db
-      .select({
-        userId: users.id,
-        image: users.image,
-      })
-      .from(users)
-      // for equality get user with null image or different image
-      .where(and(eq(users.id, id), or(ne(users.image, avatarNotNull), isNull(users.image))));
-    if (usersResult.length !== 1 || usersResult[0] == null) {
-      return { updatedId: '' };
-    }
-    const user = usersResult[0];
-    const returning = await db
-      .update(users)
-      // the new image could be null, if the IDP gives us null
-      .set({ image: avatar })
-      .where(eq(users.id, user.userId))
-      .returning({ updatedId: users.id });
-    return returning[0] ?? { updatedId: '' };
-  } catch (e) {
-    console.error(e);
-    captureException(e);
-  }
-  return { updatedId: '' };
 }
 
 export async function getResultItems(sportag: string, year: number): Promise<Array<ResultItem>> {
