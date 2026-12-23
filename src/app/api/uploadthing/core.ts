@@ -3,7 +3,7 @@ import { UploadThingError } from 'uploadthing/server';
 import { auth } from '@/auth';
 import { isAdmin } from '@/app/db/data';
 import { isNullOrEmpty } from '@/app/utils';
-import { MeetingYear, type MeetingYearType, Result, type ResultMimeType, resultMimeTypeSchema } from '@/app/lib/types';
+import { MeetingYear, type MeetingYearType, Result, resultMimeTypeSchema } from '@/app/lib/types';
 import { type FileUploadData } from 'uploadthing/types';
 import { uploadResult } from '@/app/lib/private-actions';
 import { headers } from 'next/headers';
@@ -31,10 +31,9 @@ export const ourFileRouter = {
     // Set permissions and file types for this FileRoute
     .middleware(async ({ req, files }) => {
       // This code runs on your server before upload
-      const headers = req.headers;
       validateFiles(files);
-      const resultType = decodeURIComponent(headers.get('resultType') ?? '');
-      const year = decodeURIComponent(headers.get('year') ?? '');
+      const resultType = decodeURIComponent(req.headers.get('resultType') ?? '');
+      const year = decodeURIComponent(req.headers.get('year') ?? '');
       const parsedResult = Result.safeParse(resultType);
       if (!parsedResult.success) {
         // eslint-disable-next-line @typescript-eslint/only-throw-error
@@ -59,7 +58,7 @@ export const ourFileRouter = {
       await uploadResult({
         key: file.key,
         result: metadata.result,
-        type: file.type as ResultMimeType,
+        type: resultMimeTypeSchema.parse(file.type),
         year: metadata.year,
       });
       // !!! Whatever is returned here is sent to the clientside `onClientUploadComplete` callback

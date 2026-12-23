@@ -10,7 +10,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   }, [error]);
 
   return (
-    <html>
+    <html lang="hu">
       <body>
         <main className="grid min-h-full grow place-items-center bg-white px-6 py-24 sm:py-32 lg:px-8 dark:bg-gray-950">
           <div className="text-center">

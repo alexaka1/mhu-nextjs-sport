@@ -321,7 +321,7 @@ export default function Header({ menus }: Readonly<{ menus: Array<Menu> }>) {
                       {menu.node.children}
                     </PopoverLink>
                   );
-                case 'dialog':
+                default:
                   return (
                     <PopoverMenu
                       key={menu.node.title}
@@ -405,7 +405,7 @@ export default function Header({ menus }: Readonly<{ menus: Array<Menu> }>) {
                                 {menu.node.children}
                               </DialogLink>
                             );
-                          case 'dialog':
+                          default:
                             return (
                               <DisclosureMenu
                                 key={menu.node.title}
