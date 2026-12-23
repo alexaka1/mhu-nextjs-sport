@@ -6,6 +6,7 @@
 - `pnpm dev` - Start dev server | `pnpm build` - Production build
 - `pnpm lint` / `pnpm lint:fix` - Oxlint | `pnpm fmt` / `pnpm fmt:fix` - Prettier
 - `pnpm db:generate` - Drizzle migrations generation
+- `pnpm db:check` - Checks that Better Auth accepts the database schema; run it after updating better-auth
 
 ## Code Style
 

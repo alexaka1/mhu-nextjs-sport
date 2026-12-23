@@ -40,3 +40,15 @@ jobs:
         run: pnpm fmt
       - name: Oxlint
         run: pnpm lint
+      # Both load the app's config, which needs the variables to exist but does not connect to a database.
+      - name: Better Auth accepts the database schema
+        run: |
+          cp .env.example .env
+          pnpm db:check
+      - name: Every schema change has a migration
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain drizzle)" ]; then
+            echo "::error::The database schema changed without a migration. Run 'pnpm db:generate' and commit the result."
+            exit 1
+          fi
