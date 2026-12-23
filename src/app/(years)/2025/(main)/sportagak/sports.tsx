@@ -138,7 +138,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. és 3. asztal</th>
                         <th>2. és 4. asztal</th>
                       </tr>
@@ -180,7 +180,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. és 3. asztal</th>
                         <th>2. és 4. asztal</th>
                       </tr>
@@ -649,7 +649,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -691,7 +691,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -733,7 +733,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -750,8 +750,8 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
+                        <th aria-label="Mérkőzés"></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1034,7 +1034,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -1076,7 +1076,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -1226,7 +1226,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>
@@ -1268,7 +1268,7 @@ export default function Sports() {
                   <table>
                     <thead>
                       <tr>
-                        <th></th>
+                        <th aria-label="Időpont"></th>
                         <th>1. pálya</th>
                         <th>2. pálya</th>
                       </tr>

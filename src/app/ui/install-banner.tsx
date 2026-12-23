@@ -74,7 +74,7 @@ export default function InstallBanner() {
           size={'sm'}
           className={`inline-block text-white`}
           onClick={() => {
-            void Install().then();
+            void Install();
           }}
         >
           Telepítsd az alkalmazást az eszközödre!
