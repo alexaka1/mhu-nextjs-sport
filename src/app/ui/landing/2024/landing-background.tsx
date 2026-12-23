@@ -8,7 +8,7 @@ export default function LandingBackground() {
       fill
       sizes="100vw"
       className={`-z-10 object-cover`}
-      priority={true}
+      preload={true}
     />
   );
 }

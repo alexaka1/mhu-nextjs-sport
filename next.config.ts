@@ -180,7 +180,11 @@ export default withSentryConfig(serwistConfig, {
 
   // Hides source maps from generated client bundles
   sourcemaps: {
-    deleteSourcemapsAfterUpload: true,
+    delete: true,
+  },
+
+  reactComponentAnnotation: {
+    enabled: true,
   },
 
   webpack: {
@@ -193,8 +197,5 @@ export default withSentryConfig(serwistConfig, {
     // https://docs.sentry.io/product/crons/
     // https://vercel.com/docs/cron-jobs
     automaticVercelMonitors: true,
-    reactComponentAnnotation: {
-      enabled: true,
-    },
   },
 });
