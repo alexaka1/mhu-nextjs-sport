@@ -16,9 +16,9 @@ import { env } from '@/app/lib/env';
 
 export const metadata: Metadata = {
   metadataBase:
-    process.env.NODE_ENV === 'development' ?
-      'http://localhost:3000'
-    : `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? 'sport.martossy.hu'}`,
+    process.env.NODE_ENV === 'development'
+      ? 'http://localhost:3000'
+      : `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? 'sport.martossy.hu'}`,
   applicationName: APP_NAME,
   title: {
     default: APP_DEFAULT_TITLE,
