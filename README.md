@@ -4,16 +4,14 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Install [pnpm](https://pnpm.io/installation). It downloads the pnpm and Node.js versions pinned in `package.json`, so you
+don't need to install Node.js.
+
+Then install the dependencies and run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

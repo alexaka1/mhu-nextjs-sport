@@ -2,7 +2,7 @@
 
 ## Build & Development Commands
 
-- **Package manager:** `pnpm` (required, npm disabled)
+- **Package manager:** `pnpm` (required, npm disabled); it also manages Node.js
 - `pnpm dev` - Start dev server | `pnpm build` - Production build
 - `pnpm lint` / `pnpm lint:fix` - Oxlint | `pnpm fmt` / `pnpm fmt:fix` - Prettier
 - `pnpm db:generate` - Drizzle migrations generation
@@ -28,16 +28,20 @@
 
 ## Cursor Cloud specific instructions
 
-### Node.js version
+### pnpm and Node.js
 
-The project requires **Node 24** (`engines.node: ^24.0.0`, `.node-version`). The VM may have `/exec-daemon/node` (v22) earlier on `PATH` than nvm. Before running any `pnpm` command:
+pnpm manages both. `devEngines` in `package.json` pins their versions and `pnpm install` downloads them, so do not use nvm,
+fnm or Corepack, and do not add `.nvmrc`, `.node-version` or `packageManager`. Vercel takes the function runtime from
+`engines.node`, so keep its major version in step with `devEngines.runtime`.
+
+If the VM has no pnpm:
 
 ```bash
-export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm use
-export PATH="$NVM_DIR/versions/node/$(node -v | tr -d v)/bin:$PATH"
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+export PATH="${PNPM_HOME:-$HOME/.local/share/pnpm}/bin:$PATH"
 ```
 
-Verify with `node -v` (should print v24.x).
+Run Node.js through pnpm (`pnpm exec node`), since a `node` found on `PATH` may be another version.
 
 ### Environment variables
 
@@ -71,5 +75,5 @@ The landing page (`/` and `/2025`) can 500 in **dev** mode due to `next/image` r
 ### Lint / test
 
 - `pnpm lint` — Oxlint (no test suite in repo)
-- `pnpm fmt` — Prettier check (may warn on `renovate.json5` pre-existing formatting)
+- `pnpm fmt` — Prettier check
 - `pnpm build` — full production build verification
