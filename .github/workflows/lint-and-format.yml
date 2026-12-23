@@ -49,9 +49,5 @@ jobs:
           filter_mode: nofilter
           workdir: .
           fail_level: 'error'
-      - uses: reviewdog/action-eslint@6dad10dc50476699ad1ddbbb19bf55d36f311a39 # v1.37.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          reporter: github-pr-check
-          filter_mode: nofilter
-          fail_level: 'error'
+      - name: Oxlint
+        run: pnpm exec oxlint .

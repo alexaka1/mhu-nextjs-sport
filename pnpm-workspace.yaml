@@ -1,7 +1,6 @@
 packageManagerStrictVersion: true
 
 publicHoistPattern:
-  - '*eslint*'
   - '*@nextui-org/*'
   - '@uploadthing/*'
   - '@t3-oss/*'
@@ -28,4 +27,3 @@ allowBuilds:
   msgpackr-extract: true
   msw: true
   sharp: true
-  unrs-resolver: true

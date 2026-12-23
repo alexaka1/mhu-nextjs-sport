@@ -4,7 +4,7 @@
 
 - **Package manager:** `pnpm` (required, npm disabled)
 - `pnpm dev` - Start dev server | `pnpm build` - Production build
-- `pnpm lint` / `pnpm lint:fix` - ESLint | `pnpm fmt` / `pnpm fmt:fix` - Prettier
+- `pnpm lint` / `pnpm lint:fix` - Oxlint | `pnpm fmt` / `pnpm fmt:fix` - Prettier
 - `pnpm db:generate` - Drizzle migrations generation
 
 ## Code Style
@@ -17,7 +17,7 @@
 
 ## Database (Drizzle + Turso)
 
-- Always use `.where()` clause with `db.delete()` and `db.update()` - ESLint enforces this
+- Always use `.where()` clause with `db.delete()` and `db.update()` - Oxlint enforces this
 - Schema files: `auth-schema.ts`, `src/app/db/schema.ts`
 
 ## Project Structure
@@ -70,6 +70,6 @@ The landing page (`/` and `/2025`) can 500 in **dev** mode due to `next/image` r
 
 ### Lint / test
 
-- `pnpm lint` — ESLint (no test suite in repo)
+- `pnpm lint` — Oxlint (no test suite in repo)
 - `pnpm fmt` — Prettier check (may warn on `renovate.json5` pre-existing formatting)
 - `pnpm build` — full production build verification
