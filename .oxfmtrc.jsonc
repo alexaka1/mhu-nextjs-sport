@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortPackageJson": false,
+  "sortTailwindcss": { "functions": ["cn"] },
+  "ignorePatterns": ["pnpm-lock.yaml", "src/components/ui"],
+  "overrides": [
+    {
+      // .editorconfig sets max_line_length = 0 for Markdown, which Oxfmt rejects; 1 is the lowest width it accepts.
+      "files": ["*.md"],
+      "options": { "printWidth": 1 },
+    },
+  ],
+}

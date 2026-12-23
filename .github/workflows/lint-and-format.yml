@@ -36,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Prettier
+      - name: Oxfmt
         run: pnpm fmt
       - name: Oxlint
         run: pnpm lint
