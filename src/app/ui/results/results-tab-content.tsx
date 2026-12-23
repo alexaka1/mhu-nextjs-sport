@@ -75,7 +75,9 @@ export default function ResultsContent({
         );
     }
   });
-  return tables.length > 0 ?
-      tables
-    : <p className={`prose mx-auto p-4 text-gray-900 dark:text-white`}>Nincs eredmény az adott sportágban.</p>;
+  return tables.length > 0 ? (
+    tables
+  ) : (
+    <p className={`prose mx-auto p-4 text-gray-900 dark:text-white`}>Nincs eredmény az adott sportágban.</p>
+  );
 }

@@ -4,7 +4,7 @@
 
 - **Package manager:** `pnpm` (required, npm disabled); it also manages Node.js
 - `pnpm dev` - Start dev server | `pnpm build` - Production build
-- `pnpm lint` / `pnpm lint:fix` - Oxlint | `pnpm fmt` / `pnpm fmt:fix` - Prettier
+- `pnpm lint` / `pnpm lint:fix` - Oxlint | `pnpm fmt` / `pnpm fmt:fix` - Oxfmt
 - `pnpm db:generate` - Drizzle migrations generation
 - `pnpm db:check` - Checks that Better Auth accepts the database schema; run it after updating better-auth
 
@@ -14,7 +14,7 @@
 - **Imports:** Use `type` keyword for type-only imports (`import type { X }` or `import { type X }`)
 - **Unused vars:** Prefix with `_` to ignore (e.g., `_unused`)
 - **Formatting:** 2-space indent, single quotes, LF line endings, max 120 chars
-- **Tailwind:** Used for styling; Prettier plugin auto-sorts classes
+- **Tailwind:** Used for styling; Oxfmt auto-sorts classes
 
 ## Database (Drizzle + Turso)
 
@@ -76,5 +76,5 @@ The landing page (`/` and `/2025`) can 500 in **dev** mode due to `next/image` r
 ### Lint / test
 
 - `pnpm lint` — Oxlint (no test suite in repo)
-- `pnpm fmt` — Prettier check
+- `pnpm fmt` — Oxfmt check
 - `pnpm build` — full production build verification

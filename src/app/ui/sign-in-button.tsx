@@ -39,12 +39,8 @@ export function SignInButton({
       type="button"
       className="bg-primary hover:bg-secondary-600 focus-visible:outline-primary-400 relative flex w-full justify-center rounded-md px-3 py-1.5 text-sm leading-6 font-semibold text-white shadow-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      {recommended ?
-        <LoginBadge>Javasolt</LoginBadge>
-      : null}
-      {isLastUsed && !recommended ?
-        <LoginBadge>utoljára használt</LoginBadge>
-      : null}
+      {recommended ? <LoginBadge>Javasolt</LoginBadge> : null}
+      {isLastUsed && !recommended ? <LoginBadge>utoljára használt</LoginBadge> : null}
       {children}
     </button>
   );
