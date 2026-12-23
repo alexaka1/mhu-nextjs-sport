@@ -33,18 +33,18 @@ export default function InstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(false);
   const deviceType = getDeviceType();
-  const installPrompt = (e: BeforeInstallPromptEvent) => {
-    // Prevents the default mini-infobar or install dialog from appearing on mobile
-    e.preventDefault();
-    setDeferredPrompt(e);
-    setShowInstall(true);
-  };
   useEffect(() => {
     const bannerDismissed = localStorage.getItem(bannerDismissedKey);
     if (bannerDismissed === 'true') {
       // User has dismissed the banner before, let the browser handle the prompt
-      return;
+      return undefined;
     }
+    const installPrompt = (e: BeforeInstallPromptEvent) => {
+      // Prevents the default mini-infobar or install dialog from appearing on mobile
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstall(true);
+    };
     // @ts-expect-error - Before BeforeInstallPromptEvent type error
     window.addEventListener('beforeinstallprompt', installPrompt);
     return () => {

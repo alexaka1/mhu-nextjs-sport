@@ -97,18 +97,15 @@ export async function updateAvatar({
 
 export async function getResultItems(sportag: string, year: number): Promise<Array<ResultItem>> {
   try {
-    let where: unknown = and(eq(results.isDeleted, false));
     const parsed = Result.safeParse(sportag);
-    if (sportag !== '' && parsed.success) {
-      where = and(eq(results.isDeleted, false), eq(results.result, parsed.data), eq(results.year, year));
-    } else {
+    if (!parsed.success) {
       return [];
     }
     const result = await db
       .select({ key: results.key, result: results.result, type: results.type })
       .from(results)
       .orderBy(desc(results.createdAt))
-      .where(where as never);
+      .where(and(eq(results.isDeleted, false), eq(results.result, parsed.data), eq(results.year, year)));
     if (result.length === 0) {
       return [];
     }

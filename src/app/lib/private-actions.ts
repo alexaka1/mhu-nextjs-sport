@@ -12,7 +12,7 @@ export async function updateUserAvatar({
   provider: string | null | undefined;
 }>) {
   if (isNullOrEmpty(id)) {
-    return;
+    return { updatedId: '' };
   }
   return await updateAvatar({ id, avatar: avatar ?? null });
 }

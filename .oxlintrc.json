@@ -23,7 +23,8 @@
     }
   ],
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error"
   },
   "options": {
     "typeAware": true,
@@ -58,6 +59,7 @@
     "src/components/**"
   ],
   "rules": {
+    "react/react-in-jsx-scope": "off",
     "no-case-declarations": "error",
     "no-empty": "error",
     "no-fallthrough": "error",
@@ -70,9 +72,7 @@
         "argsIgnorePattern": "^_"
       }
     ],
-    "preserve-caught-error": "error",
     "no-array-constructor": "error",
-    "no-useless-constructor": "error",
     "no-empty-function": "error",
     "@tanstack/query/exhaustive-deps": "error",
     "@tanstack/query/no-rest-destructuring": "error",
@@ -104,7 +104,6 @@
     "typescript/no-dynamic-delete": "error",
     "typescript/no-empty-object-type": "error",
     "typescript/no-explicit-any": "error",
-    "typescript/no-generated-empty-object-type": "error",
     "typescript/no-invalid-void-type": "error",
     "typescript/no-misused-promises": [
       "error",
@@ -116,22 +115,11 @@
     ],
     "typescript/no-mixed-enums": "error",
     "typescript/no-namespace": "error",
-    "typescript/no-non-null-asserted-nullish-coalescing": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/no-require-imports": "error",
-    "typescript/no-unnecessary-boolean-literal-compare": "error",
-    "typescript/no-unnecessary-template-expression": "error",
-    "typescript/no-unnecessary-type-arguments": "error",
-    "typescript/no-unnecessary-type-assertion": "error",
-    "typescript/no-unnecessary-type-constraint": "error",
-    "typescript/no-unnecessary-type-conversion": "error",
-    "typescript/no-unnecessary-type-parameters": "error",
     "typescript/no-unsafe-argument": "error",
     "typescript/no-unsafe-assignment": "error",
     "typescript/no-unsafe-call": "error",
-    "typescript/no-unsafe-class-instance-assignment": "error",
-    "typescript/no-unsafe-enum-assignment": "error",
-    "typescript/no-unsafe-enum-comparison": "error",
     "typescript/no-unsafe-function-type": "error",
     "typescript/no-unsafe-member-access": "error",
     "typescript/no-unsafe-return": "error",
@@ -173,7 +161,6 @@
     "typescript/consistent-indexed-object-style": "error",
     "typescript/consistent-type-assertions": "error",
     "typescript/dot-notation": "error",
-    "typescript/no-confusing-non-null-assertion": "error",
     "typescript/no-inferrable-types": "error",
     "typescript/non-nullable-type-assertion-style": "error",
     "typescript/prefer-find": "error",
@@ -194,10 +181,8 @@
         "fixStyle": "inline-type-imports"
       }
     ],
-    "typescript/no-extraneous-class": "error",
     "nextjs-js/no-location-assign-relative-destination": "error",
     "react/display-name": "error",
-    "react/jsx-no-comment-textnodes": "error",
     "react/no-unescaped-entities": "error",
     "import/no-anonymous-default-export": "error",
     "jsx-a11y/alt-text": [
@@ -208,7 +193,19 @@
     ],
     "react/rules-of-hooks": "error",
     "react/unsupported-syntax": "error",
-    "react/require-render-return": "error"
+    "react/require-render-return": "error",
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": ["__SW_MANIFEST"]
+      }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@total-typescript/ts-reset"]
+      }
+    ]
   },
   "overrides": [
     {

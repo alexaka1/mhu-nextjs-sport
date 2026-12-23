@@ -10,11 +10,11 @@ export default function ResultsContent({
   year,
 }: Readonly<{ results: ResultItem[]; canEdit?: boolean; year: number }>) {
   const tables = results.map((result, index) => {
-    const Heading = () => <h3 className={`sr-only`}>{index + 1}. feltöltött eredmény</h3>;
+    const heading = <h3 className={`sr-only`}>{index + 1}. feltöltött eredmény</h3>;
     if (result.url == null) {
       return (
         <Fragment key={result.key}>
-          <Heading />
+          {heading}
           <p className={`prose p-2 text-balance text-gray-900 dark:text-white`}>Valami hiba történt.</p>
         </Fragment>
       );
@@ -27,7 +27,7 @@ export default function ResultsContent({
 
         return (
           <Fragment key={result.key}>
-            <Heading />
+            {heading}
             <ResultsTable file={result.url} canEdit={canEdit} title={result.result} fileKey={result.key} year={year}>
               <object
                 data={result.url}
@@ -35,6 +35,7 @@ export default function ResultsContent({
                 className={`flex h-144 w-full flex-col sm:h-svh`}
                 title={`PDF megjelenítő`}
               >
+                {/* oxlint-disable-next-line react/iframe-missing-sandbox -- Google's viewer loses its controls without allow-same-origin, which the rule rejects; the frame is cross-origin anyway */}
                 <iframe
                   title={`PDF megjelenítő`}
                   src={pdfIframe.toString()}
@@ -61,7 +62,7 @@ export default function ResultsContent({
       default:
         return (
           <Fragment key={result.key}>
-            <Heading />
+            {heading}
             <ResultsTable file={result.url} canEdit={canEdit} title={result.result} fileKey={result.key} year={year}>
               <div className={`sm:mx-auto`}>
                 <ZoomWrapper>
