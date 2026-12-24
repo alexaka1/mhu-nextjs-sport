@@ -49,7 +49,7 @@
     "@t3-oss/env-nextjs": "0.13.11",
     "@tabler/icons-react": "3.60.0",
     "@tanstack/react-query": "5.108.9",
-    "@tanstack/react-table": "9.3.3",
+    "@tanstack/react-table": "9.3.4",
     "@uploadthing/react": "7.3.3",
     "@vercel/analytics": "2.0.1",
     "@vercel/speed-insights": "2.1.1",
