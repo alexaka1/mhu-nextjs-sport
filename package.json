@@ -83,7 +83,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "auth": "1.7.32",
-    "cssnano": "10.2.0",
+    "cssnano": "10.3.0",
     "drizzle-kit": "0.31.11",
     "eslint-plugin-drizzle": "0.2.3",
     "eslint-plugin-import-zod": "1.2.1",
